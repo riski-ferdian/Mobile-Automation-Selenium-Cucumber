@@ -17,3 +17,13 @@ Then("redirect to product detail", async function () {
     "gagal menampilkan product detail",
   );
 });
+
+Then("dropdown option should be {string}", async function (expectedText) {
+  const actualText = await this.dashboardScreen.getActiveDropdown();
+  assert.strictEqual(actualText, expectedText, "gagal menampilkan product");
+});
+
+When("user sort product {string}", async function (option) {
+  await this.dashboardScreen.sortProduct();
+  await this.dashboardScreen.selectSortOption(option);
+});

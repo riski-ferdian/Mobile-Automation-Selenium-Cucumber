@@ -28,6 +28,30 @@ class DashboardScreen {
 
     return await title.getText();
   }
+
+  async sortProduct() {
+    await this.driver
+      .findElement(dashboardLocator.sortProduct.activeDropdown)
+      .click();
+  }
+
+  async selectSortOption(option) {
+    let element = await this.driver.wait(
+      until.elementLocated(dashboardLocator.sortProduct.sortOption(option)),
+      5000,
+    );
+    await element.click();
+  }
+
+  async getActiveDropdown() {
+    await this.sortProduct();
+
+    const selectedText = await this.driver.wait(
+      until.elementLocated(dashboardLocator.sortProduct.selectedSortText),
+      5000,
+    );
+    return await selectedText.getText();
+  }
 }
 
 export default DashboardScreen;
